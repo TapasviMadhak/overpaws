@@ -1,0 +1,26 @@
+# Arch Linux / Manjaro / EndeavourOS / CachyOS package, built from this source tree:
+#   cd packaging/arch && makepkg -si
+# For the AUR, replace the local copy below with a release tarball in source=() and fill in sha256sums.
+pkgname=overpaws
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Little pixel-art pets (a German Shepherd, a cat and a capybara) that live on top of your apps"
+arch=(any)
+url="https://github.com/TapasviMadhak/overpaws"
+license=(MIT)
+depends=(python python-gobject python-cairo gtk4)
+optdepends=('gtk4-layer-shell: needed on Wayland desktops other than GNOME (KDE Plasma, Hyprland, Sway, niri...)'
+            'libadwaita: nicer settings window'
+            'noto-fonts-emoji: icons in the pet menu'
+            'gamemode: hide the pets while gaming')
+source=()
+sha256sums=()
+
+package() {
+    local src="$startdir/../.."
+    sh "$src/install.sh" --system --prefix /usr --destdir "$pkgdir" --no-deps
+    # pacman tracks the files itself
+    rm -f "$pkgdir/usr/share/overpaws/uninstall.sh" "$pkgdir/usr/share/overpaws/installed-files.txt"
+    install -Dm644 "$src/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    python -m compileall -q -d /usr/share/overpaws "$pkgdir/usr/share/overpaws"
+}

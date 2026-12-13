@@ -1,0 +1,16 @@
+#!/bin/sh
+# overpaws launcher: finds the overpaws Python package and runs it.
+# Works from the source tree (bin/../overpaws) and when installed (../share/overpaws).
+APPDIR="@APPDIR@"
+here=$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")
+for d in "$APPDIR" "$here/../share/overpaws" "$here/.."; do
+    if [ -f "$d/overpaws/__main__.py" ]; then
+        PYTHONPATH="$(cd "$d" && pwd)${PYTHONPATH:+:$PYTHONPATH}"
+        export PYTHONPATH
+        PY=python3
+        command -v python3 >/dev/null 2>&1 || PY=python
+        exec "$PY" -m overpaws "$@"
+    fi
+done
+echo "overpaws: cannot find the overpaws package (reinstall with ./install.sh)" >&2
+exit 1

@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Overpaws
+GenericName=Desktop pets
+Comment=Little pixel-art pets that live on top of your apps
+Exec=@BINDIR@/overpaws settings
+Icon=overpaws
+Terminal=false
+Categories=Utility;GTK;
+Keywords=pet;dog;cat;capybara;cute;pixel;
+StartupNotify=true
+Actions=start;stop;
+
+[Desktop Action start]
+Name=Bring the pets out
+Exec=@BINDIR@/overpaws start
+
+[Desktop Action stop]
+Name=Put the pets away
+Exec=@BINDIR@/overpaws stop

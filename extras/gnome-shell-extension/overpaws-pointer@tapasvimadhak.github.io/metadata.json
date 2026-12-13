@@ -1,0 +1,7 @@
+{
+  "uuid": "overpaws-pointer@tapasvimadhak.github.io",
+  "name": "Overpaws cursor helper",
+  "description": "Lets Overpaws follow your mouse cursor on GNOME Wayland. It shares only the pointer position, over the session D-Bus (apps in your own login session).",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "version": 1
+}

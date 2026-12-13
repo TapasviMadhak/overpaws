@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Overpaws
+Comment=Little pixel-art pets that live on top of your apps
+Exec=@BINDIR@/overpaws start
+Icon=overpaws
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3
+X-KDE-autostart-after=panel
